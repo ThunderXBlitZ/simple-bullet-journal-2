@@ -1,6 +1,6 @@
 import { format } from "date-fns"
 import { tagPresets } from "./tag-presets"
-import type { Habit, HabitCompletion, Tag, Tombstones } from "./types"
+import type { BulletEntry, Habit, HabitCompletion, Tag, Tombstones } from "./types"
 
 export const EPOCH = "1970-01-01T00:00:00.000Z"
 
@@ -69,3 +69,19 @@ export function completionIndex(completions: HabitCompletion[]) {
 
 /** Habits pinned to a specific date (undated habits are tracker-only and never returned). */
 export const getHabitsForDate = (habits: Habit[], date: string): Habit[] => habits.filter((h) => h.date === date)
+
+type BulletState = Pick<BulletEntry, "type" | "status">
+const bulletCycle: BulletState[] = [
+  { type: "event", status: "complete" },
+  { type: "note", status: "complete" },
+  { type: "task", status: "open" },
+  { type: "task", status: "complete" },
+  { type: "task", status: "migrated" },
+  { type: "task", status: "scheduled" },
+]
+
+/** Next type/status when the bullet is clicked; loops after the last. */
+export function nextBullet(e: BulletState): BulletState {
+  const i = bulletCycle.findIndex((b) => b.type === e.type && (e.type !== "task" || b.status === e.status))
+  return bulletCycle[(i + 1) % bulletCycle.length]
+}

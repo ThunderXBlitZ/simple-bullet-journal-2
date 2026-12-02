@@ -2,7 +2,8 @@
 
 import { useState, useRef, useEffect, type KeyboardEvent } from "react"
 import type { BulletEntry, Tag } from "@/lib/types"
-import { BulletMenu } from "./bullet-menu"
+import { BulletIcon } from "./bullet-icon"
+import { nextBullet } from "@/lib/journal-helpers"
 import { TagSelector } from "./tag-selector"
 import { cn } from "@/lib/utils"
 import { Trash2, Edit2 } from "lucide-react"
@@ -101,7 +102,7 @@ export function EntryItem({ entry, onUpdate, onDelete, date, readonly, dragHandl
         <>
           {/* Edit Mode */}
           <div className="flex items-start gap-2">
-            <BulletMenu entry={entry} onUpdate={onUpdate} />
+            <BulletIcon type={entry.type} status={entry.status} onClick={() => onUpdate(nextBullet(entry))} />
             <div className="flex-1 flex flex-col gap-2 pb-4">
               <input
                 ref={titleRef}
@@ -170,7 +171,7 @@ export function EntryItem({ entry, onUpdate, onDelete, date, readonly, dragHandl
                 <GripVerticalIcon size={14} />
               </button>
             )}
-            <BulletMenu entry={entry} onUpdate={onUpdate} />
+            <BulletIcon type={entry.type} status={entry.status} onClick={() => onUpdate(nextBullet(entry))} />
             <div className="flex-1 min-w-0 flex flex-col gap-2">
               {entry.title && (
                 <span className={cn("font-serif font-semibold text-base", compact && "line-clamp-1", isComplete && "line-through")}>
