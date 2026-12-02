@@ -28,7 +28,7 @@ export function DailyLog({ className, date: currentDate, onDateChange }: DailyLo
   const [quote, setQuote] = useState(() => getRandomQuote())
   const dateStr = format(currentDate, "yyyy-MM-dd")
 
-  const { getDailyLog, addEntry, updateEntry, deleteEntry, cycleStatus, migrateIncompleteTasks, settings, reorderEntries, userName, habits, habitCompletions, toggleHabitCompletion } = useJournalStore(useShallow((s) => ({ getDailyLog: s.getDailyLog, addEntry: s.addEntry, updateEntry: s.updateEntry, deleteEntry: s.deleteEntry, cycleStatus: s.cycleStatus, migrateIncompleteTasks: s.migrateIncompleteTasks, settings: s.settings, reorderEntries: s.reorderEntries, userName: s.userName, habits: s.habits, habitCompletions: s.habitCompletions, toggleHabitCompletion: s.toggleHabitCompletion })))
+  const { getDailyLog, addEntry, updateEntry, deleteEntry, migrateIncompleteTasks, settings, reorderEntries, userName, habits, habitCompletions, toggleHabitCompletion } = useJournalStore(useShallow((s) => ({ getDailyLog: s.getDailyLog, addEntry: s.addEntry, updateEntry: s.updateEntry, deleteEntry: s.deleteEntry, migrateIncompleteTasks: s.migrateIncompleteTasks, settings: s.settings, reorderEntries: s.reorderEntries, userName: s.userName, habits: s.habits, habitCompletions: s.habitCompletions, toggleHabitCompletion: s.toggleHabitCompletion })))
   useJournalStore((s) => s.dailyLogs) // getDailyLog reads get(); subscribe so entry edits re-render
   const index = useMemo(() => completionIndex(habitCompletions), [habitCompletions])
 
@@ -157,7 +157,6 @@ export function DailyLog({ className, date: currentDate, onDateChange }: DailyLo
                     date={dateStr}
                     onUpdate={(updates) => updateEntry(dateStr, entry.id, updates)}
                     onDelete={() => deleteEntry(dateStr, entry.id)}
-                    onCycleStatus={() => cycleStatus(dateStr, entry.id)}
                   />
                 ))}
               </div>

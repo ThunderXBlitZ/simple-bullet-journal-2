@@ -41,7 +41,7 @@ export function BulletIcon({ type, status, onClick, className }: BulletIconProps
         return (
           <svg viewBox="0 0 16 16" className="w-3.5 h-3.5">
             <path
-              d="M4 8 L12 8 M9 4 L13 8 L9 12"
+              d="M5 3 L11 8 L5 13"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -54,20 +54,13 @@ export function BulletIcon({ type, status, onClick, className }: BulletIconProps
         return (
           <svg viewBox="0 0 16 16" className="w-3.5 h-3.5">
             <path
-              d="M12 8 L4 8 M7 4 L3 8 L7 12"
+              d="M11 3 L5 8 L11 13"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-          </svg>
-        )
-      case "irrelevant":
-        return (
-          <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 opacity-40">
-            <circle cx="8" cy="8" r="5" fill="currentColor" />
-            <line x1="4" y1="8" x2="12" y2="8" stroke="var(--background)" strokeWidth="2" />
           </svg>
         )
       default: // open

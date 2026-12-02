@@ -7,7 +7,6 @@ export interface JournalStore extends JournalState {
   addEntry: (date: string, type: BulletType, content: string, indent?: number, tagIds?: string[], title?: string) => void
   updateEntry: (date: string, entryId: string, updates: Partial<BulletEntry>) => void
   deleteEntry: (date: string, entryId: string) => void
-  cycleStatus: (date: string, entryId: string) => void
   moveEntry: (fromDate: string, toDate: string, entryId: string) => void
 
   // Tag Actions

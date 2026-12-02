@@ -4,7 +4,7 @@ import { z } from "zod"
 export const iso = z.string().datetime()
 const entry = z.object({
   id: z.string(), type: z.enum(["task", "event", "note"]),
-  status: z.enum(["open", "complete", "migrated", "scheduled", "irrelevant"]),
+  status: z.enum(["open", "complete", "migrated", "scheduled", "irrelevant"]).transform((s) => (s === "irrelevant" ? "complete" : s)),
   title: z.string().optional(), content: z.string(), indent: z.number(),
   tagIds: z.array(z.string()).optional(), order: z.number(), createdAt: iso, updatedAt: iso,
 })

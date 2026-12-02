@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, type KeyboardEvent } from "react"
 import type { BulletEntry, Tag } from "@/lib/types"
-import { BulletIcon } from "./bullet-icon"
+import { BulletMenu } from "./bullet-menu"
 import { TagSelector } from "./tag-selector"
 import { cn } from "@/lib/utils"
 import { Trash2, Edit2 } from "lucide-react"
@@ -18,7 +18,6 @@ export interface EntryItemProps {
   entry: BulletEntry
   onUpdate: (updates: Partial<BulletEntry>) => void
   onDelete: () => void
-  onCycleStatus: () => void
   date: string
   readonly?: boolean
   /** Grip handle wiring from dnd-kit; omit to hide the handle. */
@@ -28,7 +27,7 @@ export interface EntryItemProps {
   compact?: boolean
 }
 
-export function EntryItem({ entry, onUpdate, onDelete, onCycleStatus, date, readonly, dragHandle, dragging, compact }: EntryItemProps) {
+export function EntryItem({ entry, onUpdate, onDelete, date, readonly, dragHandle, dragging, compact }: EntryItemProps) {
   const [isEditing, setIsEditing] = useState(false)
   const [editTitle, setEditTitle] = useState(entry.title || "")
   const [editContent, setEditContent] = useState(entry.content)
@@ -86,7 +85,7 @@ export function EntryItem({ entry, onUpdate, onDelete, onCycleStatus, date, read
   }
 
   const isTask = entry.type === "task"
-  const isComplete = isTask && (entry.status === "complete" || entry.status === "irrelevant")
+  const isComplete = isTask && entry.status === "complete"
   const lines = compact ? 2 : 5
 
   return (
@@ -102,7 +101,7 @@ export function EntryItem({ entry, onUpdate, onDelete, onCycleStatus, date, read
         <>
           {/* Edit Mode */}
           <div className="flex items-start gap-2">
-            <BulletIcon type={entry.type} status={entry.status} onClick={entry.type === "task" ? onCycleStatus : undefined} />
+            <BulletMenu entry={entry} onUpdate={onUpdate} />
             <div className="flex-1 flex flex-col gap-2 pb-4">
               <input
                 ref={titleRef}
@@ -171,7 +170,7 @@ export function EntryItem({ entry, onUpdate, onDelete, onCycleStatus, date, read
                 <GripVerticalIcon size={14} />
               </button>
             )}
-            <BulletIcon type={entry.type} status={entry.status} onClick={isTask ? onCycleStatus : undefined} />
+            <BulletMenu entry={entry} onUpdate={onUpdate} />
             <div className="flex-1 min-w-0 flex flex-col gap-2">
               {entry.title && (
                 <span className={cn("font-serif font-semibold text-base", compact && "line-clamp-1", isComplete && "line-through")}>

@@ -21,7 +21,7 @@ interface WeeklyViewProps {
 export function WeeklyView({ onDateClick }: WeeklyViewProps = {}) {
   const [weekStart, setWeekStart] = useState(() => startOfWeek(new Date(), { weekStartsOn: 1 }))
   const [quote, setQuote] = useState(() => getRandomQuote())
-  const { getDailyLog, updateEntry, deleteEntry, cycleStatus, moveEntry, habits, habitCompletions, userName } = useJournalStore(useShallow((s) => ({ getDailyLog: s.getDailyLog, updateEntry: s.updateEntry, deleteEntry: s.deleteEntry, cycleStatus: s.cycleStatus, moveEntry: s.moveEntry, habits: s.habits, habitCompletions: s.habitCompletions, userName: s.userName })))
+  const { getDailyLog, updateEntry, deleteEntry, moveEntry, habits, habitCompletions, userName } = useJournalStore(useShallow((s) => ({ getDailyLog: s.getDailyLog, updateEntry: s.updateEntry, deleteEntry: s.deleteEntry, moveEntry: s.moveEntry, habits: s.habits, habitCompletions: s.habitCompletions, userName: s.userName })))
   useJournalStore((s) => s.dailyLogs) // getDailyLog reads get(); subscribe so entry edits re-render
   const index = useMemo(() => completionIndex(habitCompletions), [habitCompletions])
   const sensors = useEntrySensors()
@@ -113,7 +113,6 @@ export function WeeklyView({ onDateClick }: WeeklyViewProps = {}) {
                       date={dateStr}
                       onUpdate={(updates) => updateEntry(dateStr, entry.id, updates)}
                       onDelete={() => deleteEntry(dateStr, entry.id)}
-                      onCycleStatus={() => cycleStatus(dateStr, entry.id)}
                       readonly={true}
                       compact
                     />

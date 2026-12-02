@@ -1,7 +1,7 @@
 // Bullet Journal Types
 
 export type BulletType = "task" | "event" | "note"
-export type BulletStatus = "open" | "complete" | "migrated" | "scheduled" | "irrelevant"
+export type BulletStatus = "open" | "complete" | "migrated" | "scheduled"
 
 export interface BulletEntry {
   id: string

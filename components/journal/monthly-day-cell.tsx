@@ -23,7 +23,7 @@ const glyphColor = { task: "text-bullet-task", event: "text-bullet-event", note:
 function EntryChip({ entry, date }: { entry: BulletEntry; date: string }) {
   const data: EntryDragData = { entryId: entry.id, date, entry }
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: `${date}:${entry.id}`, data })
-  const struck = entry.type === "task" && (entry.status === "complete" || entry.status === "irrelevant")
+  const struck = entry.type === "task" && entry.status === "complete"
   return (
     <div
       ref={setNodeRef}

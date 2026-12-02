@@ -2,10 +2,8 @@ import type { BulletEntry, BulletStatus } from "../types"
 import { newId, nowIso, nextOrder, addTombstones, moveItem, reindex } from "../journal-helpers"
 import type { Slice } from "./types"
 
-const statusCycle: BulletStatus[] = ["open", "complete", "migrated", "scheduled", "irrelevant"]
-
 export const entryActions: Slice<
-  | "getDailyLog" | "addEntry" | "updateEntry" | "deleteEntry" | "cycleStatus" | "moveEntry"
+  | "getDailyLog" | "addEntry" | "updateEntry" | "deleteEntry" | "moveEntry"
   | "addTagToEntry" | "removeTagFromEntry" | "migrateIncompleteTasks" | "reorderEntries"
 > = (set, get) => ({
       getDailyLog: (date: string) => {
@@ -50,27 +48,6 @@ export const entryActions: Slice<
           return {
             dailyLogs: { ...state.dailyLogs, [date]: { ...log, entries: log.entries.filter((e) => e.id !== entryId) } },
             tombstones: addTombstones(state.tombstones, [entryId]),
-          }
-        })
-      },
-
-      cycleStatus: (date, entryId) => {
-        set((state) => {
-          const log = state.dailyLogs[date]
-          if (!log) return state
-          return {
-            dailyLogs: {
-              ...state.dailyLogs,
-              [date]: {
-                ...log,
-                entries: log.entries.map((e) => {
-                  if (e.id !== entryId || e.type !== "task") return e
-                  const currentIndex = statusCycle.indexOf(e.status)
-                  const nextStatus = statusCycle[(currentIndex + 1) % statusCycle.length]
-                  return { ...e, status: nextStatus, updatedAt: nowIso() }
-                }),
-              },
-            },
           }
         })
       },
