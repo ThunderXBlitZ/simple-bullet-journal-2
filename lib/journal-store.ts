@@ -32,9 +32,11 @@ export const useJournalStore = create<JournalStore>()(
 
       addTag: (name, color) => {
         const now = nowIso()
+        const id = newId()
         set((state) => ({
-          tags: [...state.tags, { id: newId(), name, color, createdAt: now, updatedAt: now }],
+          tags: [...state.tags, { id, name, color, createdAt: now, updatedAt: now }],
         }))
+        return id
       },
 
       deleteTag: (tagId) => {

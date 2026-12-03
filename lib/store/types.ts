@@ -10,7 +10,7 @@ export interface JournalStore extends JournalState {
   moveEntry: (fromDate: string, toDate: string, entryId: string) => void
 
   // Tag Actions
-  addTag: (name: string, color: string) => void
+  addTag: (name: string, color: string) => string
   deleteTag: (tagId: string) => void
   addTagToEntry: (date: string, entryId: string, tagId: string) => void
   removeTagFromEntry: (date: string, entryId: string, tagId: string) => void

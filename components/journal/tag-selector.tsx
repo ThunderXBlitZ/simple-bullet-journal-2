@@ -39,15 +39,9 @@ export function TagSelector({ selectedTagIds, onTagsChange }: TagSelectorProps) 
 
   const handleAddTag = () => {
     if (newTagName.trim()) {
-      const newTag = {
-        id: Math.random().toString(36).substring(2, 15),
-        name: newTagName.trim(),
-        color: selectedColor,
-        createdAt: new Date().toISOString(),
-      }
-      addTag(newTagName.trim(), selectedColor)
+      const newId = addTag(newTagName.trim(), selectedColor)
       // Automatically select the newly created tag
-      onTagsChange([...selectedTagIds, newTag.id])
+      onTagsChange([...selectedTagIds, newId])
       setNewTagName("")
       setSelectedColor(tagPresets[0].color)
     }

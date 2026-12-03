@@ -13,7 +13,6 @@ import { GripVerticalIcon } from "@/components/icons/grip-vertical"
 import { tagColor } from "@/lib/tag-presets"
 import { ClampedText } from "./clamped-text"
 import { useJournalStore } from "@/lib/journal-store"
-import { useShallow } from "zustand/react/shallow"
 
 export interface EntryItemProps {
   entry: BulletEntry
@@ -35,7 +34,7 @@ export function EntryItem({ entry, onUpdate, onDelete, date, readonly, dragHandl
   const [editTagIds, setEditTagIds] = useState(entry.tagIds || [])
   const titleRef = useRef<HTMLInputElement>(null)
   const contentRef = useRef<HTMLTextAreaElement>(null)
-  const { addTagToEntry, removeTagFromEntry, tags } = useJournalStore(useShallow((s) => ({ addTagToEntry: s.addTagToEntry, removeTagFromEntry: s.removeTagFromEntry, tags: s.tags })))
+  const tags = useJournalStore((s) => s.tags)
 
   useEffect(() => {
     if (isEditing && titleRef.current) {
@@ -60,19 +59,6 @@ export function EntryItem({ entry, onUpdate, onDelete, date, readonly, dragHandl
         content: editContent.trim(),
         tagIds: editTagIds
       })
-
-      // Update tags via the store methods
-      const currentTagIds = entry.tagIds || []
-      for (const tagId of editTagIds) {
-        if (!currentTagIds.includes(tagId)) {
-          addTagToEntry(date, entry.id, tagId)
-        }
-      }
-      for (const tagId of currentTagIds) {
-        if (!editTagIds.includes(tagId)) {
-          removeTagFromEntry(date, entry.id, tagId)
-        }
-      }
 
       setIsEditing(false)
     }
