@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#3b342e"/>
+  <!-- task: filled bullet -->
+  <circle cx="152" cy="168" r="30" fill="#f9f7f4"/>
+  <!-- completed task: cross -->
+  <path d="M130 240 L174 284 M174 240 L130 284" stroke="#f9f7f4" stroke-width="22" stroke-linecap="round"/>
+  <!-- event: open circle -->
+  <circle cx="152" cy="352" r="24" fill="none" stroke="#d2a679" stroke-width="18"/>
+  <!-- entries -->
+  <g stroke-linecap="round" stroke-width="26">
+    <path d="M240 168 H384" stroke="#f9f7f4" opacity="0.55"/>
+    <path d="M240 262 H368" stroke="#f9f7f4" opacity="0.55"/>
+    <path d="M240 352 H352" stroke="#f9f7f4" opacity="0.55"/>
+  </g>
+</svg>
